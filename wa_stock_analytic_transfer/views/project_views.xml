@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_wa_analytic_stock_form" model="ir.ui.view">
+        <field name="name">account.analytic.account.form.wa.stock</field>
+        <field name="model">account.analytic.account</field>
+        <field name="inherit_id" ref="analytic.view_account_analytic_account_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//sheet" position="inside">
+                <group string="Stock Valuation" groups="account.group_account_manager">
+                    <field name="wa_stock_enabled"/>
+                    <field name="wa_stock_account_id" domain="[('account_type', '=', 'asset_current')]"/>
+                    <field name="wa_stock_start_date"/>
+                    <button name="action_wa_stock_update" type="object" string="Update Stock Valuation" class="oe_highlight" invisible="not wa_stock_enabled"/>
+                </group>
+            </xpath>
+        </field>
+    </record>
+    <record id="action_wa_analytic_stock_update" model="ir.actions.server">
+        <field name="name">Update Stock Valuation</field>
+        <field name="model_id" ref="analytic.model_account_analytic_account"/>
+        <field name="binding_model_id" ref="analytic.model_account_analytic_account"/>
+        <field name="binding_view_types">list</field>
+        <field name="state">code</field>
+        <field name="code">action = records.action_wa_stock_update()</field>
+    </record>
+    <record id="view_wa_stock_settings" model="ir.ui.view">
+        <field name="name">res.config.settings.wa.stock</field>
+        <field name="model">res.config.settings</field>
+        <field name="inherit_id" ref="account.res_config_settings_view_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//app[@name='account']" position="inside">
+                <block title="Stock Valuation" name="wa_stock_valuation">
+                    <setting string="Stock Valuation Journal" company_dependent="1"><field name="wa_stock_journal_id" domain="[('type', '=', 'general'), ('company_id', '=', company_id)]"/></setting>
+                    <setting string="Stock Variation Account" company_dependent="1"><field name="wa_stock_counterpart_account_id"/></setting>
+                </block>
+            </xpath>
+        </field>
+    </record>
+</odoo>

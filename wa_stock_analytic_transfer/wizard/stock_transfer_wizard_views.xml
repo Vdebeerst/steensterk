@@ -4,35 +4,40 @@
         <field name="name">wa.stock.transfer.wizard.form</field>
         <field name="model">wa.stock.transfer.wizard</field>
         <field name="arch" type="xml">
-            <form string="Create Monthly Stock Transfer">
+            <form string="Update Stock Valuation">
                 <group>
                     <field name="company_id"/>
                     <field name="month"/>
-                    <field name="journal_id"/>
+                    <field name="project_ids" widget="many2many_tags"/>
+                    <field name="journal_id" domain="[('type', '=', 'general'), ('company_id', '=', company_id)]"/>
                     <field name="counterpart_account_id"/>
-                </group>
-                <group string="Preview">
-                    <field name="line_count" readonly="1"/>
+                    <field name="preview_ready" invisible="1"/>
                     <field name="currency_id" invisible="1"/>
-                    <field name="total_amount" readonly="1"/>
                 </group>
-                <div class="alert alert-warning" role="alert">
-                    This creates a draft journal entry from all unprocessed posted source lines for the selected month. Review before posting.
-                </div>
+                <field name="preview_ids" readonly="1" invisible="not preview_ready">
+                    <list create="0" edit="0" delete="0">
+                        <field name="currency_id" column_invisible="1"/>
+                        <field name="project_id"/>
+                        <field name="stock_account_id"/>
+                        <field name="costs" sum="Total"/>
+                        <field name="booked" sum="Total"/>
+                        <field name="difference" sum="Total"/>
+                    </list>
+                </field>
+                <group invisible="not preview_ready"><field name="total_amount"/></group>
                 <footer>
-                    <button name="action_create_move" type="object" string="Create Draft Entry" class="btn-primary" confirm="Create the draft stock transfer entry?"/>
-                    <button string="Cancel" special="cancel" class="btn-secondary"/>
+                    <button name="action_preview" type="object" string="Calculate Preview" class="btn-primary"/>
+                    <button name="action_create_move" type="object" string="Create Draft Entry" invisible="not preview_ready" confirm="Create the draft stock correction?"/>
+                    <button string="Cancel" special="cancel"/>
                 </footer>
             </form>
         </field>
     </record>
     <record id="action_wa_stock_transfer_wizard" model="ir.actions.act_window">
-        <field name="name">Create Monthly Stock Transfer</field>
+        <field name="name">Update Stock Valuation</field>
         <field name="res_model">wa.stock.transfer.wizard</field>
         <field name="view_mode">form</field>
         <field name="target">new</field>
     </record>
-    <menuitem id="menu_wa_stock_transfer" name="Monthly Stock Transfer"
-              parent="account.menu_finance_entries" action="action_wa_stock_transfer_wizard"
-              groups="account.group_account_manager" sequence="90"/>
+    <menuitem id="menu_wa_stock_transfer" name="Update Stock Valuation" parent="account.menu_finance_entries" action="action_wa_stock_transfer_wizard" groups="account.group_account_manager" sequence="90"/>
 </odoo>

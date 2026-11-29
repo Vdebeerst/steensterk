@@ -6,111 +6,189 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 
 #. module: wa_stock_analytic_transfer
-#: code:addons/wa_stock_analytic_transfer/models/account_account.py:0
-msgid "Stock Transfer Account"
-msgstr "Voorraadrekening voor overboeking"
+#: code:addons/wa_stock_analytic_transfer/wizard/stock_transfer_wizard.py:0
+msgid "A draft stock entry already exists for project %s. Review it first."
+msgstr "Er bestaat al een conceptboeking voor project %s. Controleer die eerst."
 
 #. module: wa_stock_analytic_transfer
-#: code:addons/wa_stock_analytic_transfer/models/account_move_line.py:0
-msgid "Stock Transfer Source Line"
-msgstr "Bronboekingsregel voorraadboeking"
+#: code:addons/wa_stock_analytic_transfer/models/project.py:0
+#: code:addons/wa_stock_analytic_transfer/wizard/stock_transfer_wizard.py:0
+msgid "Accounting manager access is required."
+msgstr "Toegang als boekhoudbeheerder is vereist."
+
+#. module: wa_stock_analytic_transfer
+#: model:ir.model.fields,field_description:wa_stock_analytic_transfer.field_wa_stock_transfer_preview__booked
+msgid "Booked Stock"
+msgstr "Geboekte voorraad"
+
+#. module: wa_stock_analytic_transfer
+#: model_terms:ir.ui.view,arch_db:wa_stock_analytic_transfer.view_wa_stock_transfer_wizard_form
+msgid "Calculate Preview"
+msgstr "Voorbeeld berekenen"
 
 #. module: wa_stock_analytic_transfer
 #: code:addons/wa_stock_analytic_transfer/wizard/stock_transfer_wizard.py:0
-msgid "Create Monthly Stock Transfer"
-msgstr "Maandelijkse voorraadboeking aanmaken"
+msgid "Calculate the preview first."
+msgstr "Bereken eerst het voorbeeld."
 
 #. module: wa_stock_analytic_transfer
-#: code:addons/wa_stock_analytic_transfer/wizard/stock_transfer_wizard.py:0
-msgid "Month"
-msgstr "Maand"
-
-#. module: wa_stock_analytic_transfer
-#: code:addons/wa_stock_analytic_transfer/wizard/stock_transfer_wizard.py:0
-msgid "Miscellaneous Journal"
-msgstr "Diverse dagboek"
-
-#. module: wa_stock_analytic_transfer
-#: code:addons/wa_stock_analytic_transfer/wizard/stock_transfer_wizard.py:0
-msgid "Stock Variation Account (609500)"
-msgstr "Rekening voorraadwijzigingen (609500)"
-
-#. module: wa_stock_analytic_transfer
-#: code:addons/wa_stock_analytic_transfer/wizard/stock_transfer_wizard.py:0
-msgid "Source Lines"
-msgstr "Bronboekingsregels"
-
-#. module: wa_stock_analytic_transfer
-#: code:addons/wa_stock_analytic_transfer/wizard/stock_transfer_wizard.py:0
-msgid "Net Amount"
-msgstr "Nettobedrag"
-
-#. module: wa_stock_analytic_transfer
-#: code:addons/wa_stock_analytic_transfer/wizard/stock_transfer_wizard.py:0
-msgid "Monthly stock transfer %s"
-msgstr "Maandelijkse voorraadboeking %s"
-
-#. module: wa_stock_analytic_transfer
-#: code:addons/wa_stock_analytic_transfer/wizard/stock_transfer_wizard.py:0
-msgid "There are no unprocessed posted expense lines for this month."
-msgstr "Er zijn geen onverwerkte geboekte kostenregels voor deze maand."
-
-#. module: wa_stock_analytic_transfer
-#: code:addons/wa_stock_analytic_transfer/wizard/stock_transfer_wizard.py:0
-msgid "The selected company is not among your allowed companies."
-msgstr "Het geselecteerde bedrijf behoort niet tot uw toegestane bedrijven."
-
-#. module: wa_stock_analytic_transfer
-#: code:addons/wa_stock_analytic_transfer/wizard/stock_transfer_wizard.py:0
-msgid "Select a miscellaneous journal of the selected company."
-msgstr "Selecteer een dagboek Diverse boekingen van het gekozen bedrijf."
-
-#. module: wa_stock_analytic_transfer
-#: code:addons/wa_stock_analytic_transfer/wizard/stock_transfer_wizard.py:0
-msgid "Invalid stock account mapping for %s."
-msgstr "Ongeldige koppeling met voorraadrekening voor %s."
-
-#. module: wa_stock_analytic_transfer
-#: code:addons/wa_stock_analytic_transfer/wizard/stock_transfer_wizard.py:0
-msgid "The stock variation account cannot be a source account."
-msgstr "De rekening voorraadwijzigingen kan geen bronrekening zijn."
-
-#. module: wa_stock_analytic_transfer
-#: code:addons/wa_stock_analytic_transfer/wizard/stock_transfer_wizard.py:0
-msgid "The stock variation account is deprecated."
-msgstr "De rekening voorraadwijzigingen is buiten gebruik."
-
-#. module: wa_stock_analytic_transfer
-#: code:addons/wa_stock_analytic_transfer/wizard/stock_transfer_wizard.py:0
-msgid "Create Draft Entry"
-msgstr "Conceptboeking aanmaken"
-
-#. module: wa_stock_analytic_transfer
-#: code:addons/wa_stock_analytic_transfer/wizard/stock_transfer_wizard.py:0
+#: model_terms:ir.ui.view,arch_db:wa_stock_analytic_transfer.view_wa_stock_transfer_wizard_form
 msgid "Cancel"
 msgstr "Annuleren"
 
 #. module: wa_stock_analytic_transfer
 #: code:addons/wa_stock_analytic_transfer/wizard/stock_transfer_wizard.py:0
-msgid "Monthly Stock Transfer"
-msgstr "Maandelijkse voorraadboeking"
+msgid "Check stock configuration for project %s."
+msgstr "Controleer de voorraadconfiguratie voor project %s."
 
 #. module: wa_stock_analytic_transfer
 #: code:addons/wa_stock_analytic_transfer/wizard/stock_transfer_wizard.py:0
-msgid "Create the draft stock transfer entry?"
-msgstr "De conceptvoorraadboeking aanmaken?"
+msgid "Configure the eligible expense accounts first."
+msgstr "Configureer eerst de kostenrekeningen voor voorraadwaardering."
+
+#. module: wa_stock_analytic_transfer
+#: model:ir.model.fields,field_description:wa_stock_analytic_transfer.field_wa_stock_transfer_preview__difference
+msgid "Correction"
+msgstr "Correctie"
+
+#. module: wa_stock_analytic_transfer
+#: model_terms:ir.ui.view,arch_db:wa_stock_analytic_transfer.view_wa_stock_transfer_wizard_form
+msgid "Create Draft Entry"
+msgstr "Conceptboeking aanmaken"
+
+#. module: wa_stock_analytic_transfer
+#: model_terms:ir.ui.view,arch_db:wa_stock_analytic_transfer.view_wa_stock_transfer_wizard_form
+msgid "Create the draft stock correction?"
+msgstr "De conceptboeking voor de voorraadcorrectie aanmaken?"
+
+#. module: wa_stock_analytic_transfer
+#: model:ir.model.fields,field_description:wa_stock_analytic_transfer.field_wa_stock_transfer_preview__costs
+msgid "Eligible Costs"
+msgstr "Kosten voor voorraadwaardering"
+
+#. module: wa_stock_analytic_transfer
+#: model:ir.model.fields,field_description:wa_stock_analytic_transfer.field_account_account__wa_include_in_stock_valuation
+msgid "Include in Stock Valuation"
+msgstr "Opnemen in voorraadberekening"
 
 #. module: wa_stock_analytic_transfer
 #: code:addons/wa_stock_analytic_transfer/wizard/stock_transfer_wizard.py:0
-msgid "This creates a draft journal entry from all unprocessed posted source lines for the selected month. Review before posting."
-msgstr "Dit maakt een conceptboeking op basis van alle onverwerkte geboekte bronregels van de gekozen maand. Controleer de boeking voordat u ze boekt."
+msgid "Invalid or shared stock account for project %s."
+msgstr "Ongeldige of gedeelde voorraadrekening voor project %s."
 
 #. module: wa_stock_analytic_transfer
-#: code:addons/wa_stock_analytic_transfer/models/account_move_line.py:0
-msgid "Original expense journal item that generated this stock transfer line."
-msgstr "Oorspronkelijke kostenboekingsregel waaruit deze voorraadboeking is aangemaakt."
+#: model:ir.model.fields,field_description:wa_stock_analytic_transfer.field_account_account__wa_stock_account_id
+msgid "Legacy Stock Transfer Account"
+msgstr "Vorige voorraadrekening voor overboeking"
 
 #. module: wa_stock_analytic_transfer
-#: model:ir.ui.view,arch_db:wa_stock_analytic_transfer.view_account_form_wa_stock_transfer
-msgid "Monthly Stock Transfer"
-msgstr "Maandelijkse voorraadboeking"
+#: model:ir.model.fields,field_description:wa_stock_analytic_transfer.field_wa_stock_transfer_wizard__month
+msgid "Month"
+msgstr "Maand"
+
+#. module: wa_stock_analytic_transfer
+#: model:ir.model.fields,field_description:wa_stock_analytic_transfer.field_wa_stock_transfer_wizard__total_amount
+msgid "Net Stock Correction"
+msgstr "Netto voorraadcorrectie"
+
+#. module: wa_stock_analytic_transfer
+#: code:addons/wa_stock_analytic_transfer/wizard/stock_transfer_wizard.py:0
+msgid "No stock correction is required."
+msgstr "Er is geen voorraadcorrectie nodig."
+
+#. module: wa_stock_analytic_transfer
+#: model:ir.model.fields,field_description:wa_stock_analytic_transfer.field_wa_stock_transfer_wizard__preview_ids
+msgid "Preview"
+msgstr "Voorbeeld"
+
+#. module: wa_stock_analytic_transfer
+#: model:ir.model.fields,field_description:wa_stock_analytic_transfer.field_account_analytic_account__wa_stock_account_id
+msgid "Project Stock Account"
+msgstr "Voorraadrekening project"
+
+#. module: wa_stock_analytic_transfer
+#: model:ir.model.fields,field_description:wa_stock_analytic_transfer.field_wa_stock_transfer_wizard__project_ids
+msgid "Projects"
+msgstr "Projecten"
+
+#. module: wa_stock_analytic_transfer
+#: code:addons/wa_stock_analytic_transfer/wizard/stock_transfer_wizard.py:0
+msgid "Select a miscellaneous journal of the selected company."
+msgstr "Selecteer een divers dagboek van het gekozen bedrijf."
+
+#. module: wa_stock_analytic_transfer
+#: code:addons/wa_stock_analytic_transfer/models/project.py:0
+#: code:addons/wa_stock_analytic_transfer/wizard/stock_transfer_wizard.py:0
+msgid "Select at least one project."
+msgstr "Selecteer minstens één project."
+
+#. module: wa_stock_analytic_transfer
+#: model:ir.model.fields,field_description:wa_stock_analytic_transfer.field_account_analytic_account__wa_stock_start_date
+msgid "Stock Calculation Start"
+msgstr "Begindatum voorraadberekening"
+
+#. module: wa_stock_analytic_transfer
+#: model_terms:ir.ui.view,arch_db:wa_stock_analytic_transfer.view_account_form_wa_stock_transfer
+#: model_terms:ir.ui.view,arch_db:wa_stock_analytic_transfer.view_wa_analytic_stock_form
+#: model_terms:ir.ui.view,arch_db:wa_stock_analytic_transfer.view_wa_stock_settings
+msgid "Stock Valuation"
+msgstr "Voorraadwaardering"
+
+#. module: wa_stock_analytic_transfer
+#: model:ir.model.fields,field_description:wa_stock_analytic_transfer.field_account_analytic_account__wa_stock_enabled
+msgid "Stock Valuation Enabled"
+msgstr "Voorraadwaardering actief"
+
+#. module: wa_stock_analytic_transfer
+#: model:ir.model.fields,field_description:wa_stock_analytic_transfer.field_res_company__wa_stock_journal_id
+#: model:ir.model.fields,field_description:wa_stock_analytic_transfer.field_wa_stock_transfer_wizard__journal_id
+#: model_terms:ir.ui.view,arch_db:wa_stock_analytic_transfer.view_wa_stock_settings
+msgid "Stock Valuation Journal"
+msgstr "Dagboek voorraadwijzigingen"
+
+#. module: wa_stock_analytic_transfer
+#: model:ir.model.fields,field_description:wa_stock_analytic_transfer.field_res_company__wa_stock_counterpart_account_id
+#: model:ir.model.fields,field_description:wa_stock_analytic_transfer.field_wa_stock_transfer_wizard__counterpart_account_id
+#: model_terms:ir.ui.view,arch_db:wa_stock_analytic_transfer.view_wa_stock_settings
+msgid "Stock Variation Account"
+msgstr "Rekening voorraadwijzigingen"
+
+#. module: wa_stock_analytic_transfer
+#: code:addons/wa_stock_analytic_transfer/wizard/stock_transfer_wizard.py:0
+msgid "Stock correction %s"
+msgstr "Voorraadcorrectie %s"
+
+#. module: wa_stock_analytic_transfer
+#: code:addons/wa_stock_analytic_transfer/wizard/stock_transfer_wizard.py:0
+msgid "Stock correction %s - %s"
+msgstr "Voorraadcorrectie %s - %s"
+
+#. module: wa_stock_analytic_transfer
+#: code:addons/wa_stock_analytic_transfer/wizard/stock_transfer_wizard.py:0
+msgid "The amounts have changed. Calculate the preview again."
+msgstr "De bedragen zijn gewijzigd. Bereken het voorbeeld opnieuw."
+
+#. module: wa_stock_analytic_transfer
+#: code:addons/wa_stock_analytic_transfer/wizard/stock_transfer_wizard.py:0
+msgid "The requested accounting date is not available."
+msgstr "De gewenste boekingsdatum is niet beschikbaar."
+
+#. module: wa_stock_analytic_transfer
+#: code:addons/wa_stock_analytic_transfer/wizard/stock_transfer_wizard.py:0
+msgid "The stock variation account is not available for the selected company."
+msgstr "De rekening voorraadwijzigingen is niet beschikbaar voor het gekozen bedrijf."
+
+#. module: wa_stock_analytic_transfer
+#: model_terms:ir.ui.view,arch_db:wa_stock_analytic_transfer.view_wa_stock_transfer_wizard_form
+msgid "Total"
+msgstr "Totaal"
+
+#. module: wa_stock_analytic_transfer
+#: code:addons/wa_stock_analytic_transfer/models/project.py:0
+#: model:ir.actions.act_window,name:wa_stock_analytic_transfer.action_wa_stock_transfer_wizard
+#: model:ir.actions.server,name:wa_stock_analytic_transfer.action_wa_analytic_stock_update
+#: model:ir.ui.menu,name:wa_stock_analytic_transfer.menu_wa_stock_transfer
+#: model_terms:ir.ui.view,arch_db:wa_stock_analytic_transfer.view_wa_analytic_stock_form
+#: model_terms:ir.ui.view,arch_db:wa_stock_analytic_transfer.view_wa_stock_transfer_wizard_form
+msgid "Update Stock Valuation"
+msgstr "Voorraad bijwerken"

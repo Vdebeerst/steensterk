@@ -6,11 +6,9 @@
         <field name="inherit_id" ref="account.view_account_form"/>
         <field name="arch" type="xml">
             <xpath expr="//sheet" position="inside">
-                <group string="Monthly Stock Transfer" groups="account.group_account_manager">
-                    <field name="wa_analytic_distribution" widget="analytic_distribution"
-                           options="{'force_applicability': 'optional'}"
-                           groups="analytic.group_analytic_accounting"/>
-                    <field name="wa_stock_account_id"/>
+                <group string="Stock Valuation" groups="account.group_account_manager">
+                    <field name="wa_include_in_stock_valuation"/>
+                    <field name="wa_stock_account_id" readonly="1"/>
                 </group>
             </xpath>
         </field>

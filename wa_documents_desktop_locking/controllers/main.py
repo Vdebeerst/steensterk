@@ -13,14 +13,29 @@ class WADesktopLocking(WADesktopAPI):
 
     @http.route("/wa_documents_desktop/api/document/<int:document_id>/lock",type="http",auth="public",methods=["POST"],csrf=False,save_session=False)
     def lock(self,document_id,**kw):
-        doc,error=self.authenticate(document_id,write=True)
+        doc,error=self.authenticate(document_id)
         if error:return error
-        expiry=fields.Datetime.now()-timedelta(minutes=self.timeout())
-        if doc.wa_desktop_lock_uid and doc.wa_desktop_lock_uid != request.env.user and doc.wa_desktop_lock_date and doc.wa_desktop_lock_date > expiry:
-            return self.json({"error":"locked","message":f"Locked by {doc.wa_desktop_lock_uid.display_name}."},423)
+
         token=secrets.token_urlsafe(32)
-        doc.sudo().write({"wa_desktop_lock_uid":request.env.user.id,"wa_desktop_lock_date":fields.Datetime.now(),
-                          "wa_desktop_lock_token":token,"wa_desktop_lock_machine":request.httprequest.headers.get("X-WA-Machine","")[:128]})
+
+        try:
+            doc.check_access("write")
+            doc.attachment_id.check_access("write")
+        except Exception:
+            return self.json({"status":"read_only","lock_token":token})
+
+        expiry=fields.Datetime.now()-timedelta(minutes=self.timeout())
+
+        if doc.wa_desktop_lock_uid and doc.wa_desktop_lock_uid != request.env.user and doc.wa_desktop_lock_date and doc.wa_desktop_lock_date > expiry:
+            return self.json({"status":"read_only","lock_token":token})
+
+        doc.sudo().write({
+            "wa_desktop_lock_uid":request.env.user.id,
+            "wa_desktop_lock_date":fields.Datetime.now(),
+            "wa_desktop_lock_token":token,
+            "wa_desktop_lock_machine":request.httprequest.headers.get("X-WA-Machine","")[:128],
+        })
+
         return self.json({"status":"locked","lock_token":token,"expires_in_minutes":self.timeout()})
 
     @http.route("/wa_documents_desktop/api/document/<int:document_id>/heartbeat",type="http",auth="public",methods=["POST"],csrf=False,save_session=False)

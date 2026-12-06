@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_account_form_wa_stock_transfer" model="ir.ui.view">
+        <field name="name">account.account.form.wa.stock.transfer</field>
+        <field name="model">account.account</field>
+        <field name="inherit_id" ref="account.view_account_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//sheet" position="inside">
+                <group string="Stock Valuation" groups="account.group_account_manager">
+                    <field name="wa_include_in_stock_valuation"/>
+                    <field name="wa_stock_account_id" readonly="1"/>
+                </group>
+            </xpath>
+        </field>
+    </record>
+</odoo>

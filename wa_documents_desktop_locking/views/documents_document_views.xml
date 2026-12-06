@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="action_wa_unlock_documents" model="ir.actions.server">
+        <field name="name">Unlock Documents</field>
+        <field name="model_id" ref="documents.model_documents_document"/>
+        <field name="binding_model_id" ref="documents.model_documents_document"/>
+        <field name="binding_view_types">list,kanban,form</field>
+        <field name="group_ids" eval="[(4, ref('documents.group_documents_manager'))]"/>
+        <field name="state">code</field>
+        <field name="code">records.action_wa_unlock_documents()</field>
+    </record>
+</odoo>

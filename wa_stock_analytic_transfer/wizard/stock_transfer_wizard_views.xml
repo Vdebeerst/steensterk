@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_wa_stock_transfer_wizard_form" model="ir.ui.view">
+        <field name="name">wa.stock.transfer.wizard.form</field>
+        <field name="model">wa.stock.transfer.wizard</field>
+        <field name="arch" type="xml">
+            <form string="Update Stock Valuation">
+                <group>
+                    <field name="company_id"/>
+                    <field name="month"/>
+                    <field name="project_ids" widget="many2many_tags"/>
+                    <field name="journal_id" domain="[('type', '=', 'general'), ('company_id', '=', company_id)]"/>
+                    <field name="counterpart_account_id"/>
+                    <field name="preview_ready" invisible="1"/>
+                    <field name="currency_id" invisible="1"/>
+                </group>
+                <field name="preview_ids" readonly="1" invisible="not preview_ready">
+                    <list create="0" edit="0" delete="0">
+                        <field name="currency_id" column_invisible="1"/>
+                        <field name="project_id"/>
+                        <field name="stock_account_id"/>
+                        <field name="costs" sum="Total"/>
+                        <field name="booked" sum="Total"/>
+                        <field name="difference" sum="Total"/>
+                    </list>
+                </field>
+                <group invisible="not preview_ready"><field name="total_amount"/></group>
+                <footer>
+                    <button name="action_preview" type="object" string="Calculate Preview" class="btn-primary"/>
+                    <button name="action_create_move" type="object" string="Create Draft Entry" invisible="not preview_ready" confirm="Create the draft stock correction?"/>
+                    <button string="Cancel" special="cancel"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+    <record id="action_wa_stock_transfer_wizard" model="ir.actions.act_window">
+        <field name="name">Update Stock Valuation</field>
+        <field name="res_model">wa.stock.transfer.wizard</field>
+        <field name="view_mode">form</field>
+        <field name="target">new</field>
+    </record>
+    <menuitem id="menu_wa_stock_transfer" name="Update Stock Valuation" parent="account.menu_finance_entries" action="action_wa_stock_transfer_wizard" groups="account.group_account_manager" sequence="90"/>
+</odoo>

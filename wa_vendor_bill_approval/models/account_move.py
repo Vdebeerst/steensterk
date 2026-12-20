@@ -182,8 +182,8 @@ class AccountMove(models.Model):
             if move.state not in ("draft", "posted"):
                 raise UserError(_("Only draft or posted vendor bills can be submitted for approval."))
 
-            if move.payment_state == "paid":
-                raise UserError(_("Paid vendor bills cannot be submitted for approval."))
+            # if move.payment_state == "paid":
+            #     raise UserError(_("Paid vendor bills cannot be submitted for approval."))
 
             if move.vendor_bill_approval_state not in ("not_submitted", "rejected"):
                 raise UserError(_("This vendor bill has already been submitted for approval."))

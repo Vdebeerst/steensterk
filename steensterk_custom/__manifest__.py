@@ -15,6 +15,8 @@
         "views/project_task_view.xml",
         "views/sale_order_view.xml",
         "views/account_move_line_view.xml",
+        'views/account_move_views.xml',
+        'reports/report_invoice.xml',
     ],
     'installable': True,
     'auto_install': True,

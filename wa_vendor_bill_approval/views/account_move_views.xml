@@ -12,7 +12,7 @@
                     type="object"
                     string="Submit for Approval"
                     class="oe_highlight"
-                    invisible="not vendor_bill_approval_required or state not in ('draft', 'posted') or payment_state == 'paid' or vendor_bill_approval_state not in ('not_submitted', 'rejected')"
+                    invisible="not vendor_bill_approval_required or state not in ('draft', 'posted') or vendor_bill_approval_state not in ('not_submitted', 'rejected')"
                 />
 
                 <button

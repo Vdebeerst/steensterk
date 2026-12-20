@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <template id="report_invoice_document_hide_quantity"
+              inherit_id="account.report_invoice_document">
+
+        <!-- Determine whether quantities should be displayed -->
+        <xpath expr="//table[@name='invoice_line_table']" position="before">
+            <t t-set="show_quantity"
+               t-value="not o.hide_quantity or o.move_type not in ('out_invoice', 'out_refund')"/>
+        </xpath>
+
+        <!-- Quantity column header -->
+        <xpath expr="//th[@name='th_quantity']" position="attributes">
+            <attribute name="t-if">show_quantity</attribute>
+        </xpath>
+
+        <!-- Quantity on normal invoice lines -->
+        <xpath expr="//td[@name='td_quantity']" position="attributes">
+            <attribute name="t-if">show_quantity</attribute>
+        </xpath>
+
+        <!-- Quantity on grouped invoice lines -->
+        <xpath expr="//td[@name='td_quantity_grouped']" position="attributes">
+            <attribute name="t-if" add="show_quantity" separator=" and "/>
+        </xpath>
+
+        <!-- Colspan for normal sections and subsections -->
+        <xpath expr="//t[@t-set='line_colspan'][contains(@t-value, 'line.tax_ids')]" position="attributes">
+            <attribute name="t-value">(3 if show_quantity else 2) + (1 if display_discount else 0) + (1 if display_taxes and not line.tax_ids else 0)</attribute>
+        </xpath>
+
+        <!-- Colspan for grouped sections and subsections -->
+        <xpath expr="//t[@t-set='line_colspan'][contains(@t-value, 'grouped_line.get')]" position="attributes">
+            <attribute name="t-value">(3 if show_quantity else 2) + (1 if display_discount else 0) + (1 if display_taxes and not grouped_line.get('taxes') else 0)</attribute>
+        </xpath>
+
+        <!-- Mobile colspan for normal sections -->
+        <xpath expr="//td[@name='line_name_td']/following-sibling::td[@colspan='2']" position="attributes">
+            <attribute name="colspan"/>
+            <attribute name="t-att-colspan">2 if show_quantity else 1</attribute>
+        </xpath>
+
+        <!-- Mobile colspan for grouped sections -->
+        <xpath expr="//td[@name='account_invoice_line_name_grouped']" position="attributes">
+            <attribute name="t-att-colspan">2 if show_quantity and grouped_line['display_type'] != 'product' else 1</attribute>
+        </xpath>
+
+    </template>
+</odoo>
